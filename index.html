@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>《空城計》智謀互動學堂｜國小六上國語第九課</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta style palette: sunlit plaster, burnt terracotta, burnished brass, zellige emerald */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fdf9f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-featured: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-secondary-btn: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9a3b1a;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead6;
+      --on-secondary-container: #664512;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e6;
+      --on-error: #ffffff;
+      --on-error-container: #7c1818;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Traditional Chinese first per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --svg-sky: #f5ead9;
+      --svg-hill: #d9c5ae;
+      --svg-wall: #8f6524;
+      --svg-roof: #9a3b1a;
+      --svg-river: #c7dcd5;
+
+      /* 3. Shared tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Focused Tool / Interactive Learning SPA) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+    }
+    .masthead-kicker-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+    }
+    .badge-brass {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      margin: var(--space-sm) auto 0;
+      max-width: 58ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Four KPI Arch Cards in Masthead */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-sm) var(--space-sm);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Tab Navigation */
+    .module-nav-wrap {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+    .module-tablist {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      line-height: 1.25;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .tab-emoji {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    /* Main Panel Container */
+    .module-panel {
+      display: none;
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      animation: fadeDriftIn var(--dur-long) var(--ease-out);
+    }
+    .module-panel.is-active {
+      display: block;
+    }
+    @keyframes fadeDriftIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--warm-hairline);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-secondary-btn);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover { background: var(--on-tertiary-container); }
+
+    /* Module 1: Story Stepper & Scene */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .step-chip {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-chip:hover { background: var(--surface-container); }
+    .step-chip.is-current {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .step-chip-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .step-chip-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .story-stage-wrap {
+      container-type: inline-size;
+    }
+    .story-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .story-stage-grid { grid-template-columns: 1fr; }
+    }
+    .story-detail-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .story-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .story-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .story-points {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .story-points li {
+      background: var(--surface-card);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .story-points li strong {
+      color: var(--primary);
+    }
+
+    .troop-compare {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .troop-bar-row {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .troop-bar-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .troop-bar-fill-shu {
+      height: 100%;
+      width: 4%;
+      min-width: 10px;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+    }
+    .troop-bar-fill-wei {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+    }
+
+    .scene-visual-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scene-svg-frame {
+      width: 100%;
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--svg-sky);
+      overflow: hidden;
+    }
+    .scene-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-card);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .story-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Classical vs Modern Comparison Drawer */
+    .wenyan-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .wenyan-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+    }
+    .wenyan-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .wenyan-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Module 2: Idiom Dictionary */
+    .idiom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 1 1 240px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-secondary-btn);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .idiom-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .idiom-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .idiom-card.is-mastered {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .idiom-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .idiom-word {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0;
+    }
+    .idiom-zhuyin {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .idiom-body {
+      display: none;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .idiom-card.is-expanded .idiom-body {
+      display: grid;
+      animation: fadeDriftIn var(--dur-short) var(--ease-out);
+    }
+    .idiom-example {
+      background: var(--surface-card);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.92rem;
+    }
+    .idiom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .idiom-actions .btn {
+      flex: 1 1 120px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Module 3: Myth Busting */
+    .myth-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .myth-pair-wrap {
+      container-type: inline-size;
+    }
+    .myth-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      align-items: stretch;
+    }
+    @container (max-width: 680px) {
+      .myth-pair { grid-template-columns: 1fr; }
+    }
+    .myth-left {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-featured);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+    .myth-left-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-primary-container);
+    }
+    .myth-right {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      align-content: center;
+      gap: var(--space-sm);
+    }
+    .myth-right.is-unlocked {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+      animation: fadeDriftIn var(--dur-short) var(--ease-out);
+    }
+    .myth-locked-state {
+      text-align: center;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+    }
+    .myth-answer-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+      margin: 0;
+    }
+
+    /* Module 4: Life Strategy Scenarios */
+    .scenario-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .scenario-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scenario-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .scenario-opt-btn {
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .scenario-opt-btn:hover {
+      background: var(--primary-container);
+    }
+    .scenario-opt-btn.is-best {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .scenario-opt-btn.is-other {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .scenario-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border-left: 4px solid var(--tertiary);
+      display: none;
+    }
+    .scenario-feedback.is-visible {
+      display: block;
+      animation: fadeDriftIn var(--dur-short) var(--ease-out);
+    }
+    .scenario-feedback.is-warning {
+      border-left-color: var(--error);
+    }
+
+    /* Module 5: Quiz */
+    .quiz-hud {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.is-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .q-dot.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.is-correct-choice {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong-choice {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .opt-tag {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .quiz-feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback-box.is-visible {
+      display: grid;
+      animation: fadeDriftIn var(--dur-short) var(--ease-out);
+    }
+    .quiz-feedback-box.is-pass {
+      background: var(--tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback-box.is-fail {
+      background: var(--error-container);
+      border: 1px solid var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Module 6: Battle Report & One-Page Review */
+    .report-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .rank-badge-box {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-featured);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: center;
+    }
+    .rank-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0;
+    }
+    .stats-summary-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .review-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .review-card h3 {
+      font-family: var(--font-headline);
+      margin: 0 0 var(--space-sm);
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .quote-banner {
+      margin-top: var(--space-lg);
+      background: var(--tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-tertiary-container);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-top: var(--space-md);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .masthead, .module-panel { padding: var(--space-md); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .module-tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stepper-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-kicker-row">
+        <span class="pill-badge badge-terracotta">國小六年級上學期 · 國語第九課</span>
+        <span class="pill-badge badge-emerald">改寫自羅貫中《三國演義》第九十五回</span>
+      </div>
+      <h1 class="hero-title">《空城計》<em>智謀互動學堂</em></h1>
+      <p class="hero-subtitle">臨危不亂、沉著冷靜 —— 探索諸葛亮與司馬懿的心理大博弈</p>
+
+      <div class="ornament-rule">◆ 戰情與學習總覽 ◆</div>
+
+      <div class="kpi-grid" aria-label="學習進度摘要">
+        <div class="arch-card">
+          <div class="arch-label">故事導覽</div>
+          <div class="arch-value" id="kpi-story">0 / 4</div>
+          <div class="arch-caption">情節脈絡已探索</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">詞語圖鑑</div>
+          <div class="arch-value" id="kpi-idioms">0 / 10</div>
+          <div class="arch-caption">四字詞語已掌握</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">迷思與生活</div>
+          <div class="arch-value" id="kpi-mindset">0 / 6</div>
+          <div class="arch-caption">觀念解鎖與實踐</div>
+        </div>
+        <div class="arch-card is-featured">
+          <div class="arch-label">智謀大挑戰</div>
+          <div class="arch-value" id="kpi-score">0 分</div>
+          <div class="arch-caption" id="kpi-rank-hint">尚未完成測驗</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Six-Module Navigation Tabs -->
+    <nav class="module-nav-wrap" aria-label="六大互動學習模組">
+      <div class="module-tablist" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-story" aria-selected="true" aria-controls="panel-story" onclick="switchTab('story')">
+          <span class="tab-emoji" aria-hidden="true">🌟</span>
+          <span>故事導覽與情節演變</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-idioms" aria-selected="false" aria-controls="panel-idioms" onclick="switchTab('idioms')">
+          <span class="tab-emoji" aria-hidden="true">📖</span>
+          <span>課本四字詞語圖鑑</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-myths" aria-selected="false" aria-controls="panel-myths" onclick="switchTab('myths')">
+          <span class="tab-emoji" aria-hidden="true">🧠</span>
+          <span>觀念破迷思</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-life" aria-selected="false" aria-controls="panel-life" onclick="switchTab('life')">
+          <span class="tab-emoji" aria-hidden="true">⚔️</span>
+          <span>兵法與生活</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          <span class="tab-emoji" aria-hidden="true">🎯</span>
+          <span>智謀大挑戰</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-report" aria-selected="false" aria-controls="panel-report" onclick="switchTab('report')">
+          <span class="tab-emoji" aria-hidden="true">🏆</span>
+          <span>學習戰報與總複習</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Module 1: 故事導覽與情節演變 -->
+    <section id="panel-story" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-story">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🌟 故事導覽與情節演變</h2>
+          <p class="section-desc">依序點選四個故事階段，拆解西城縣危機下的雙重作戰策略、司馬懿心境轉折與早有伏兵的結果。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="markAllStoryRead()">全部標記為已讀</button>
+      </div>
+
+      <div class="stepper-row" id="story-stepper" role="group" aria-label="情節階段步驟"></div>
+
+      <div class="story-stage-wrap">
+        <div class="story-stage-grid">
+          <div class="story-detail-box" id="story-detail-box"></div>
+          <div class="scene-visual-box">
+            <div class="scene-svg-frame" id="story-svg-box"></div>
+            <div class="scene-caption" id="story-svg-caption"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-nav-actions">
+        <button type="button" class="btn btn-secondary" id="btn-story-prev" onclick="stepStory(-1)">← 上一個階段</button>
+        <button type="button" class="btn btn-emerald" id="btn-story-mark" onclick="toggleStoryVisited()">標記此階段已探索</button>
+        <button type="button" class="btn btn-primary" id="btn-story-next" onclick="stepStory(1)">下一個階段 →</button>
+      </div>
+
+      <div class="wenyan-box">
+        <h3 class="story-heading" style="font-size: 1.25rem;">📜 語文讀寫小發現：文言原文 vs. 課文對照</h3>
+        <p class="section-desc">《空城計》課文改寫自淺顯文言文寫成的《三國演義》，對照閱讀可以發現古今用語的精妙差異：</p>
+        <table class="wenyan-table">
+          <thead>
+            <tr>
+              <th>《三國演義》原文</th>
+              <th>國語課文譯寫</th>
+              <th>讀寫小密碼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>懿</strong>看畢大疑，便到中軍，教後軍作前軍，前軍作後軍，望北山路而退。</td>
+              <td><strong>司馬懿</strong>看完後，覺得很可疑，於是便到中軍，讓後軍改作前軍，前軍作後軍，朝著北方山路撤退。</td>
+              <td>原文常以人名中的單字（如「<strong>懿</strong>」）代替全名「司馬懿」。</td>
+            </tr>
+            <tr>
+              <td><strong>言</strong>訖，拍手大笑，<strong>曰</strong>：「吾若為司馬懿，必不便退也。」</td>
+              <td><strong>說</strong>完，便拍手大笑<strong>說</strong>：「如果我是司馬懿，就不會輕率的退兵啊！」</td>
+              <td>課文中的「說」，原文常使用「<strong>言</strong>」或「<strong>曰</strong>」表達。</td>
+            </tr>
+            <tr>
+              <td>吾非行險，蓋因不得已而用之。</td>
+              <td>我絕非想要冒險，實在是迫不得已呀！</td>
+              <td>「吾」代表「我」；「蓋因」意思為「實在是因為」。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Module 2: 課本四字詞語圖鑑 -->
+    <section id="panel-idioms" class="module-panel" role="tabpanel" aria-labelledby="tab-idioms">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📖 課本四字詞語圖鑑</h2>
+          <p class="section-desc">點擊卡片即可展開「注音、詞義與課文／生活例句」，把十個核心詞語收進你的軍師詞庫！</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleAllIdioms()">全部展開 / 收合</button>
+      </div>
+
+      <div class="idiom-toolbar">
+        <div class="input-group">
+          <label class="input-label" for="idiom-search">搜尋詞語或關鍵字</label>
+          <input type="text" id="idiom-search" class="text-input" placeholder="輸入詞語、注音或例句關鍵字…" oninput="renderIdioms()">
+        </div>
+        <div class="filter-pills" role="group" aria-label="詞語掌握狀態篩選">
+          <button type="button" class="filter-pill is-active" id="filter-all" onclick="setIdiomFilter('all')">全部 (10)</button>
+          <button type="button" class="filter-pill" id="filter-todo" onclick="setIdiomFilter('todo')">待複習</button>
+          <button type="button" class="filter-pill" id="filter-done" onclick="setIdiomFilter('done')">已掌握</button>
+        </div>
+      </div>
+
+      <div class="idiom-grid" id="idiom-grid"></div>
+    </section>
+
+    <!-- Module 3: 觀念破迷思 -->
+    <section id="panel-myths" class="module-panel" role="tabpanel" aria-labelledby="tab-myths">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧠 觀念破迷思</h2>
+          <p class="section-desc">讀《空城計》最容易產生的三個誤解！點擊左側迷思卡，解鎖右側的文本證據與正確觀念。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="unlockAllMyths()">一鍵全部解鎖</button>
+      </div>
+
+      <div class="myth-list" id="myth-list"></div>
+    </section>
+
+    <!-- Module 4: 兵法與生活 -->
+    <section id="panel-life" class="module-panel" role="tabpanel" aria-labelledby="tab-life">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">⚔️ 兵法與生活：小孔明的日常應變術</h2>
+          <p class="section-desc">《孫子兵法》說：「知彼知己，百戰不殆。」試著在下列生活困境中，選出最能展現「氣定神閒」與「靈活變通」的做法！</p>
+        </div>
+      </div>
+
+      <div class="scenario-grid" id="scenario-grid"></div>
+    </section>
+
+    <!-- Module 5: 智謀大挑戰 -->
+    <section id="panel-quiz" class="module-panel" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🎯 智謀大挑戰（互動式練習題庫）</h2>
+          <p class="section-desc">共 10 題單選題，每題 10 分，涵蓋四字詞語、情節因果、迷思辨析與素養應用。作答後立刻顯示解析！</p>
+        </div>
+        <button type="button" class="btn btn-emerald" onclick="switchTab('report')">前往學習戰報 🏆</button>
+      </div>
+
+      <div class="quiz-hud">
+        <div class="quiz-hud-top">
+          <div>
+            <span class="pill-badge badge-terracotta" id="quiz-progress-label">進度：0 / 10 題</span>
+            <span class="pill-badge badge-emerald" id="quiz-score-label">目前得分：0 分</span>
+          </div>
+          <div class="q-dots" id="quiz-dots" aria-label="題目快速跳轉"></div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quiz-card"></div>
+
+      <div class="story-nav-actions">
+        <button type="button" class="btn btn-secondary" id="btn-quiz-prev" onclick="stepQuiz(-1)">← 上一題</button>
+        <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="stepQuiz(1)">下一題 →</button>
+      </div>
+    </section>
+
+    <!-- Module 6: 學習戰報與總複習 -->
+    <section id="panel-report" class="module-panel" role="tabpanel" aria-labelledby="tab-report">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🏆 學習戰報與總複習</h2>
+          <p class="section-desc">檢視你的學習成果與獲頒稱號，並透過一頁式精華卡片快速複習第九課《空城計》。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetQuiz(this)">再試一次（重置測驗）</button>
+      </div>
+
+      <div class="report-hero-grid" id="report-hero-grid"></div>
+
+      <div class="ornament-rule">◆ 第九課《空城計》一頁式精華總複習 ◆</div>
+
+      <div class="review-grid">
+        <article class="review-card">
+          <h3>1. 課文結構：起因 → 經過 → 結果</h3>
+          <p><strong>起因：</strong>街亭失守，孔明調度兵馬後城中僅剩 2,500 兵與文官；司馬懿率 15 萬大軍壓境。</p>
+          <p><strong>經過：</strong>孔明對內嚴令藏旗守崗、違者處死；對外大開四門、士兵扮百姓灑掃，自己端坐城樓薰香彈琴。司馬懿親探後大疑，因認定孔明平生謹慎而下令撤退。</p>
+          <p><strong>結果：</strong>魏軍朝北方山路撤離，落入孔明預先安排的關興、張苞伏兵接應；眾人讚嘆孔明神機妙算。</p>
+        </article>
+
+        <article class="review-card">
+          <h3>2. 人物特質雙重對比</h3>
+          <p><strong>諸葛亮（孔明）：</strong>足智多謀、忠心耿耿、臨危不亂、膽大心細，但明言用計實是「迫不得已」，且事前布局周延。</p>
+          <p><strong>司馬懿（仲達）：</strong>魏國名將、雄才大略、善於隨機應變，但性格多疑謹慎，反因過度了解孔明而落入心理陷阱。</p>
+        </article>
+
+        <article class="review-card">
+          <h3>3. 核心詞語速覽（十全十美）</h3>
+          <p>氣定神閒 · 驚慌失措 · 旁若無人 · 以備不時之需 · 神機妙算 · 神鬼莫測 · 撫掌而笑 · 驚魂未定 · 迫不得已 · 蜂擁而來</p>
+          <p><strong>語文讀寫密碼：</strong>原文多以「懿」代稱司馬懿，以「曰、言」表達「說」，以「吾」表「我」。</p>
+        </article>
+      </div>
+
+      <div class="quote-banner">
+        <strong>《孫子兵法》核心金句：「知彼知己，百戰不殆。」</strong>
+        <p style="margin: 0.25rem 0 0;">遇到突發狀況時，先讓心神「氣定神閒」，再看清環境與自我條件「靈活變通」，就能像孔明一樣化險為夷！</p>
+      </div>
+    </section>
+
+    <footer>
+      國小六年級國語第九課《空城計》互動學習教材｜改寫自羅貫中《三國演義》第九十五回｜內容依據國小國語課本、習作與教學指引編製
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==============================
+    // 1. Grounded Learning Datasets
+    // ==============================
+    const STORY_STAGES = [
+      {
+        id: `cause`,
+        stepLabel: `階段一 · 起因`,
+        title: `大軍壓境，危機四伏`,
+        mood: `氣氛：壓力沉重`,
+        emotion: `眾人：驚慌失措 ｜ 司馬懿：志在必得`,
+        points: [
+          `<strong>前因與兵力調度：</strong>重地「街亭」失守後，孔明立即分批調度兵馬（有的誘敵、有的修路、有的埋伏於山谷中）。`,
+          `<strong>孤城兵力懸殊：</strong>孔明帶五千名士兵到西城縣搬運糧草以備不時之需，一半已去運糧，城中沒有大將、只剩文官與 <strong>2,500 名士兵</strong>。`,
+          `<strong>敵軍壓境：</strong>十幾個傳送緊急軍情的士兵連續回報，魏國名將司馬懿率領 <strong>15 萬大軍</strong>朝西城縣蜂擁而來，眾人全都嚇得驚慌失措。`
+        ],
+        showTroops: true,
+        caption: `西城縣內僅剩 2,500 名守軍與文官，城外卻有司馬懿率領的 150,000 魏國精兵兩路殺來，兵力相差高達 60 倍！`
+      },
+      {
+        id: `process1`,
+        stepLabel: `階段二 · 經過一`,
+        title: `雙重策略，虛實相生`,
+        mood: `氣氛：表面平靜祥和`,
+        emotion: `孔明：沉著冷靜`,
+        points: [
+          `<strong>對內嚴明軍紀（穩軍心）：</strong>孔明登城遠望見塵土沖天，下令將士藏好所有旗幟、各人堅守崗位，不得隨意走動或高聲喧鬧，違抗軍令者立即處死。`,
+          `<strong>對外故布疑陣（製造假象）：</strong>下令把四座城門全都打開，每座城門由二十名士兵扮作百姓，低頭清掃街道，倘若魏軍到了不可任意行動。`,
+          `<strong>親上城樓彈琴：</strong>孔明披外衣、戴頭巾，帶兩名書僮與一張琴，端坐在城門樓臺上「氣定神閒」的薰香、彈琴。`
+        ],
+        showTroops: false,
+        caption: `嚴令藏旗守崗能防止城內慌亂洩底；大開四門、百姓灑掃與城樓彈琴，則刻意營造「城內早有萬全埋伏」的假象。`
+      },
+      {
+        id: `process2`,
+        stepLabel: `階段三 · 經過二`,
+        title: `心境博弈，自我說服`,
+        mood: `氣氛：懸疑緊張`,
+        emotion: `先鋒：猶豫不決 ｜ 司馬懿：猜忌多疑`,
+        points: [
+          `<strong>先鋒止步回報：</strong>司馬懿先鋒來到城下見此模樣，不敢前進，急忙回報；司馬懿一開始「笑而不信」，止住三軍親自快馬一探究竟。`,
+          `<strong>親探後大疑：</strong>果見孔明笑容滿面薰香彈琴、左右各有書僮、城門內外二十多名百姓低頭灑掃「旁若無人」，司馬懿頓時心生疑竇。`,
+          `<strong>父子對話與撤退：</strong>次子司馬昭問：「莫非諸葛亮無軍，所以故布疑陣？」司馬懿反而說服自己：「諸葛亮平生謹慎，不會輕易冒險，如今城門大開，必有埋伏。」遂令後軍作前軍，朝北方山路撤退。`
+        ],
+        showTroops: false,
+        caption: `司馬懿不是笨，而是自認太了解孔明「平生謹慎」，看見反常的空城景象後反而自己說服自己撤兵。`
+      },
+      {
+        id: `result`,
+        stepLabel: `階段四 · 結果`,
+        title: `化險為夷，早有伏兵`,
+        mood: `氣氛：有驚無險`,
+        emotion: `孔明：如釋重負（撫掌而笑）｜ 將士：驚魂未定`,
+        points: [
+          `<strong>魏軍撤離：</strong>兩路魏軍全部朝北方山路撤離，孔明見敵軍遠去這才「撫掌而笑」。`,
+          `<strong>解釋迫不得已：</strong>將士驚魂未定問其原因，孔明說明自己絕非想冒險，實是「迫不得已」；我方僅二千五百兵，若棄城逃跑必定無法逃遠而被捉住。`,
+          `<strong>北方山路早有埋伏：</strong>孔明指出司馬懿必往北方山路退去，早已命令<strong>關興、張苞</strong>二位將軍在那邊埋伏，眾人聽了全都驚嘆折服。`
+        ],
+        showTroops: false,
+        caption: `空城計不只是心理戰，孔明更預判司馬懿的撤退路線，提前派出關興、張苞在北方山路設下伏兵，展現知己知彼的全局思維。`
+      }
+    ];
+
+    const IDIOMS_DATA = [
+      {
+        id: `qdsx`,
+        word: `氣定神閒`,
+        zhuyin: `ㄑㄧˋ ㄉㄧㄥˋ ㄕㄣˊ ㄒㄧㄢˊ`,
+        tag: `形容神態鎮定`,
+        meaning: `形容心情平靜鎮定，態度從容不迫，一點也不慌張。`,
+        textbookEx: `孔明端坐在城門上的樓臺，氣定神閒的薰著香、彈著琴。`,
+        lifeEx: `哥哥拍拍胸膛，氣定神閒的說：「有我在，沒問題！」`
+      },
+      {
+        id: `jhsc`,
+        word: `驚慌失措`,
+        zhuyin: `ㄐㄧㄥ ㄏㄨㄤ ㄕ ㄘㄨㄛˋ`,
+        tag: `形容慌亂不安`,
+        meaning: `因為突然遇到驚嚇而非常慌張，不知道該怎麼辦才好。`,
+        textbookEx: `聽到司馬懿率領十五萬大軍前來，城中眾人全都嚇得驚慌失措。`,
+        lifeEx: `膽小的我面對陌生人常會驚慌失措，很想打退堂鼓。`
+      },
+      {
+        id: `prwr`,
+        word: `旁若無人`,
+        zhuyin: `ㄆㄤˊ ㄖㄨㄛˋ ㄨˊ ㄖㄣˊ`,
+        tag: `形容態度自然`,
+        meaning: `好像旁邊沒有別人一樣，形容舉止極為自然鎮定，或驕傲目中無人。`,
+        textbookEx: `城門內外有二十多名百姓低頭灑掃，旁若無人。`,
+        lifeEx: `舞台上的演奏家閉眼沉浸在琴聲裡，旁若無人的完成精彩獨奏。`
+      },
+      {
+        id: `ybbs`,
+        word: `以備不時之需`,
+        zhuyin: `ㄧˇ ㄅㄟˋ ㄅㄨˋ ㄕˊ ㄓ ㄒㄩ`,
+        tag: `預先準備`,
+        meaning: `事先做好準備，以便應付臨時或突然發生的需要。`,
+        textbookEx: `孔明帶領五千名士兵到西城縣搬運糧草，以備不時之需。`,
+        lifeEx: `哥哥要我把物品使用說明先寫在小卡片上，以備不時之需。`
+      },
+      {
+        id: `sjms`,
+        word: `神機妙算`,
+        zhuyin: `ㄕㄣˊ ㄐㄧ ㄇㄧㄠˋ ㄙㄨㄢˋ`,
+        tag: `讚嘆高明計策`,
+        meaning: `驚人的機智與巧妙的謀畫，形容計策極為高明準確。`,
+        textbookEx: `眾人聽了全都驚嘆折服，高聲說：「丞相神機妙算，真是神鬼莫測呀！」`,
+        lifeEx: `還好有哥哥的溫暖陪伴和神機妙算，這次社區義賣才能順利圓滿。`
+      },
+      {
+        id: `sgmc`,
+        word: `神鬼莫測`,
+        zhuyin: `ㄕㄣˊ ㄍㄨㄟˇ ㄇㄛˋ ㄘㄜˋ`,
+        tag: `形容深奧難測`,
+        meaning: `計謀或變化極為高深奇妙，連神明和鬼怪都猜測不到。`,
+        textbookEx: `丞相神機妙算，真是神鬼莫測呀！換作是我們必定棄城逃跑。`,
+        lifeEx: `這場魔術表演的手法神鬼莫測，台下觀眾看得目瞪口呆。`
+      },
+      {
+        id: `fzex`,
+        word: `撫掌而笑`,
+        zhuyin: `ㄈㄨˇ ㄓㄤˇ ㄦˊ ㄒㄧㄠˋ`,
+        tag: `形容得意欣喜`,
+        meaning: `拍著手掌笑出來，形容心情非常高興、舒暢或得意。`,
+        textbookEx: `孔明見到兩路魏軍遠去，這才鬆了一口氣，撫掌而笑。`,
+        lifeEx: `謎底揭曉的那一刻，答對的小華開心極了，不禁撫掌而笑。`
+      },
+      {
+        id: `jhwd`,
+        word: `驚魂未定`,
+        zhuyin: `ㄐㄧㄥ ㄏㄨㄣˊ ㄨㄟˋ ㄉㄧㄥˋ`,
+        tag: `餘悸猶存`,
+        meaning: `受到驚嚇之後，心情到現在還沒有完全平靜下來。`,
+        textbookEx: `魏軍退去後，將士們驚魂未定，不解的問孔明為何退敵。`,
+        lifeEx: `剛剛經歷了一場大地震，大家依然驚魂未定，不敢立刻回到屋內。`
+      },
+      {
+        id: `pbdy`,
+        word: `迫不得已`,
+        zhuyin: `ㄆㄛˋ ㄅㄨˋ ㄉㄜˊ ㄧˇ`,
+        tag: `無奈之舉`,
+        meaning: `受到形勢逼迫，實在沒有其他辦法了才這麼做。`,
+        textbookEx: `孔明說：「我絕非想要冒險，實在是迫不得已呀！」`,
+        lifeEx: `因為外頭突然下起傾盆大雨，我們迫不得已只好取消戶外野餐。`
+      },
+      {
+        id: `fyel`,
+        word: `蜂擁而來`,
+        zhuyin: `ㄈㄥ ㄩㄥˇ ㄦˊ ㄌㄞˊ`,
+        tag: `形容人多勢盛`,
+        meaning: `像成群的蜜蜂一樣密集湧過來，形容人潮或軍隊數量龐大。`,
+        textbookEx: `司馬懿率領十五萬大軍，朝西城縣蜂擁而來。`,
+        lifeEx: `大家發現義賣攤位的東西物美價廉，顧客就蜂擁而來。`
+      }
+    ];
+
+    const MYTHS_DATA = [
+      {
+        id: `myth1`,
+        kicker: `迷思一 · 動機價值`,
+        mythTitle: `騙人就是奸詐？孔明和童話裡騙人的狐狸一樣嗎？`,
+        mythSummary: `有人覺得「空城計」是在欺騙敵人，是不是代表孔明很奸詐狡猾呢？`,
+        truthTitle: `動機不同：保全全城性命的「大我」智慧`,
+        truthBody: `孔明使用心理戰故布疑陣，不是為了自己的私利（小我），而是為了拯救城裡 2,500 名士兵與無辜百姓的性命（大我）。在敵我懸殊的戰爭危機中，以智慧化解流血衝突、不戰而屈人之兵，是高尚的責任感與謀略。`,
+        badge: `大我保護 vs. 小我私利`
+      },
+      {
+        id: `myth2`,
+        kicker: `迷思二 · 角色評價`,
+        mythTitle: `司馬懿帶 15 萬大軍還被嚇退，是因為他很笨、很膽小嗎？`,
+        mythSummary: `面對一座空城和一個彈琴的人就撤退，司馬懿是不是很沒用？`,
+        truthTitle: `太了解對手，反而落入自己的心理陷阱`,
+        truthBody: `課前介紹指出司馬懿是「魏之名將，有雄才，善於隨機應變」。他之所以退兵，正因為他太熟悉孔明「平生謹慎、不曾弄險」的作風，反而用既定印象說服自己「必有伏兵」。這印證了《孫子兵法》「知彼知己，百戰不殆」——孔明精準掌握了司馬懿多疑謹慎的性格。`,
+        badge: `知彼知己 · 心理博弈`
+      },
+      {
+        id: `myth3`,
+        kicker: `迷思三 · 戰略布局`,
+        mythTitle: `空城計只是孔明運氣好、拿大家性命去豪賭嗎？`,
+        mythSummary: `如果司馬懿不理會彈琴直接衝進城怎麼辦？孔明是不是純靠運氣？`,
+        truthTitle: `迫不得已的理性判斷 ＋ 北方山路預先伏兵`,
+        truthBody: `孔明坦言我方只有 2,500 兵，若棄城逃跑必定無法逃遠而被抓，用空城計實是「迫不得已」的最佳選擇。更重要的是，他並非毫無後手：對內嚴令穩住軍心，對外製造假象，並早已預判司馬懿會往北方撤退，提前派關興、張苞兩位將軍在北方山路埋伏接應。`,
+        badge: `迫不得已 · 雙重後手布局`
+      }
+    ];
+
+    const LIFE_SCENARIOS = [
+      {
+        id: `sc1`,
+        title: `情境一：朝會台上演講，講到一半突然大腦空白忘詞！`,
+        desc: `全校同學和老師都在台下看著你，這時候你的心跳加速、手心冒汗……`,
+        options: [
+          { label: `A. 嚇得驚慌失措，低頭不敢講話或直接跑下台。`, isBest: false, feedback: `這樣會讓慌亂佔據思緒，就像還沒開戰就棄城逃跑一樣，反而錯失把演講完成的好機會喔！` },
+          { label: `B. 氣定神閒深呼吸三秒，看看預先準備的重點小卡，用自己的話順暢接下去。`, isBest: true, feedback: `軍師點評：太棒了！你同時運用了「氣定神閒」穩住情緒，以及「以備不時之需」的事前準備小卡，完美化解危機！` },
+          { label: `C. 假裝麥克風壞掉，隨便拍打器材拖延時間。`, isBest: false, feedback: `雖然想掩飾緊張，但這不是誠實穩重的應變方式，台下觀眾反而會更疑惑。` }
+        ]
+      },
+      {
+        id: `sc2`,
+        title: `情境二：班際大隊接力比賽目前落後，下一棒隊友緊張到快哭了！`,
+        desc: `接力賽還剩最後三棒，對手領先半圈，隊友顯得驚魂未定、不知所措……`,
+        options: [
+          { label: `A. 大聲責怪前面的隊友跑太慢，讓全隊士氣更低落。`, isBest: false, feedback: `內鬨與抱怨會讓軍心大亂！孔明在危機時第一件事是穩定軍心，才有機會逆轉情勢。` },
+          { label: `B. 氣定神閒拍拍隊友肩膀安定情緒，並靈活提醒調整接棒起跑時機，全力衝刺。`, isBest: true, feedback: `軍師點評：高明！先安定團隊軍心（對內），再觀察對手節奏靈活調整戰術（對外），這就是沉著冷靜的領袖風範！` },
+          { label: `C. 覺得反正追不上了，乾脆放棄全力跑。`, isBest: false, feedback: `還沒到最後一刻就放棄，就像不戰而逃一樣可惜；只要穩住節奏，比賽隨時可能有轉機！` }
+        ]
+      },
+      {
+        id: `sc3`,
+        title: `情境三：參加社區「惜物市集」義賣，顧客突然蜂擁而來！`,
+        desc: `一開始只有零星客人來一探究竟，沒想到大家發現物美價廉，人潮瞬間擠滿攤位，大家都想問商品怎麼用……`,
+        options: [
+          { label: `A. 面對這麼多陌生人緊張到說不出話，乾脆把攤位收起來。`, isBest: false, feedback: `顧客蜂擁而來其實是好消息！如果驚慌失措就收攤，就白費事前的努力了。` },
+          { label: `B. 保持氣定神閒，拿出「以備不時之需」事先寫好的商品說明小卡遞給客人看，從容應對！`, isBest: true, feedback: `軍師點評：完美結合習作裡的社區義賣智慧！事前準備（以備不時之需）加上鎮定態度（氣定神閒），再多客人也不怕！` },
+          { label: `C. 不理會客人的提問，隨便喊一個價格請大家自己拿。`, isBest: false, feedback: `沒有清楚溝通很容易出錯，善用事前準備的說明小卡才是聰明又貼心的好辦法。` }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        category: `四字詞語`,
+        prompt: `「孔明面對十五萬魏軍，依然□□□□的坐在城樓上薰香、彈琴。」空格中最適合填入哪一個詞語？`,
+        options: [`驚慌失措`, `氣定神閒`, `驚魂未定`, `蜂擁而來`],
+        answerIndex: 1,
+        explanation: `「氣定神閒」形容心情鎮定、態度從容不迫，最符合孔明在城樓上穩定彈琴的模樣。`
+      },
+      {
+        id: 2,
+        category: `詞語語境`,
+        prompt: `哥哥要我先把物品使用說明寫在小卡片上，好「□□□□□□」，緊張時就可以遞給客人看。空格應填入？`,
+        options: [`旁若無人`, `迫不得已`, `神鬼莫測`, `以備不時之需`],
+        answerIndex: 3,
+        explanation: `出自國語習作第二大題：「以備不時之需」意思是事先準備好，以應付臨時發生的需要。`
+      },
+      {
+        id: 3,
+        category: `詞語理解`,
+        prompt: `課文中描寫魏軍退去後，將士們「驚魂未定」，這四個字是什麼意思？`,
+        options: [`嚇得不知該如何是好`, `受驚嚇後心情尚未平靜下來`, `拍手開懷大笑`, `像蜜蜂一樣聚集過來`],
+        answerIndex: 1,
+        explanation: `「驚魂未定」指受到驚嚇後，心情還沒有安定平靜下來；「驚慌失措」才是嚇得不知如何是好。`
+      },
+      {
+        id: 4,
+        category: `情節順序`,
+        prompt: `根據課文情節發展，下列四個事件的先後順序哪一個正確？①孔明氣定神閒的薰香彈琴 ②孔明聽到敵軍逼近，準備應戰 ③司馬懿擔心有埋伏，放棄攻城 ④孔明下令各人堅守崗位，打開城門`,
+        options: [`②→④→①→③`, `④→②→①→③`, `②→①→④→③`, `①→②→③→④`],
+        answerIndex: 0,
+        explanation: `出自習作第四大題：孔明先聽到十五萬大軍逼近準備應戰(②) → 下令藏旗守崗並打開四座城門(④) → 自己上城樓薰香彈琴(①) → 司馬懿親探後擔心有埋伏而退兵(③)。`
+      },
+      {
+        id: 5,
+        category: `因果推論`,
+        prompt: `孔明面對司馬懿率領大軍前來，卻大開四座城門並氣定神閒彈琴，最主要的原因是什麼？`,
+        options: [`孔明生性悠閒自在，剛好想聽音樂`, `孔明想要故布疑陣，讓司馬懿懷疑有埋伏`, `孔明因過度緊張導致亂了陣腳`, `守城的士兵和孔明都聽錯了情報`],
+        answerIndex: 1,
+        explanation: `出自習作第四大題：孔明城中只有 2,500 兵且無大將，無法逃跑也不能力戰，因此「故布疑陣」進行心理戰。`
+      },
+      {
+        id: 6,
+        category: `情節細節`,
+        prompt: `空城計是孔明在毫無準備下全靠運氣賭一把嗎？從課文哪裡可以看出他早有後續安排？`,
+        options: [`他已請劉備親自帶兵來救西城縣`, `他早已命令關興、張苞兩位將軍在北方山路埋伏`, `城裡其實藏了十萬名重裝騎兵`, `他寫信給司馬昭幫忙說情`],
+        answerIndex: 1,
+        explanation: `課文第五段指出，孔明料定司馬懿撤軍必往北方山路而去，早已命令關興、張苞二位將軍在那邊埋伏接應。`
+      },
+      {
+        id: 7,
+        category: `迷思辨析`,
+        prompt: `魏國名將司馬懿為什麼會中了孔明的空城計而下令退兵？`,
+        options: [`因為司馬懿非常愚蠢又膽小如鼠`, `因為司馬懿自認了解孔明「平生謹慎」，認定城門大開必有埋伏`, `因為魏軍士兵剛好沒帶糧草`, `因為司馬昭極力勸說父親趕快逃命`],
+        answerIndex: 1,
+        explanation: `司馬懿善於隨機應變，但正因為他過度相信自己對孔明「平生謹慎、不曾冒險」的印象，反而自我說服撤兵；司馬昭當時還曾質疑父親為何輕易撤軍。`
+      },
+      {
+        id: 8,
+        category: `觀念省思`,
+        prompt: `如果有人說：「孔明騙了司馬懿，所以他和童話裡騙人的狐狸一樣奸詐。」下列哪項反駁最合理？`,
+        options: [`孔明沒有騙人，城裡真的沒有門`, `孔明是為了保全二千五百名士兵與全城百姓的性命（大我），而非個人私利`, `司馬懿先欺騙孔明，孔明只是報復`, `因為古代戰爭本來就不講道理`],
+        answerIndex: 1,
+        explanation: `辨析重點在於「動機（大我 vs. 小我）」：孔明迫不得已使用心理戰，目的是守護眾人性命與不戰而退敵，與為私利騙人的狐狸截然不同。`
+      },
+      {
+        id: 9,
+        category: `文白對照`,
+        prompt: `在《三國演義》原文「言訖，拍手大笑，曰：『吾若為司馬懿，必不便退也。』」中，原文用了哪兩個字來表達課文的「說」？`,
+        options: [`「訖」與「笑」`, `「吾」與「若」`, `「言」與「曰」`, `「必」與「也」`],
+        answerIndex: 2,
+        explanation: `出自習作第五大題語文讀寫：「言訖」即「說完」，「曰」即「說」，因此原文用「言」和「曰」二字表達「說」。`
+      },
+      {
+        id: 10,
+        category: `素養應用`,
+        prompt: `課本最後引用的《孫子兵法》名言「知彼知己，百戰不殆」如何應用在生活中？例如上台比賽突然忘詞時，我們應該怎麼做？`,
+        options: [`馬上哭著跑下台，免得被大家笑`, `先氣定神閒穩住呼吸，了解自己的準備重點並靈活接續內容`, `直接對評審生氣抱怨題目太難`, `完全靠運氣瞎猜亂講一通`],
+        answerIndex: 1,
+        explanation: `「知彼知己」加上臨危不亂的心理素質，應用在生活就是先安定情緒（氣定神閒），再運用事前準備與靈活變通來解決困難。`
+      }
+    ];
+
+    // ==============================
+    // 2. Application State
+    // ==============================
+    let appState = {
+      activeTab: `story`,
+      currentStoryIdx: 0,
+      visitedStories: [`cause`],
+      expandedIdioms: [],
+      masteredIdioms: [],
+      idiomFilter: `all`,
+      unlockedMyths: [],
+      scenarioChoices: {},
+      currentQuizIdx: 0,
+      quizAnswers: {}
+    };
+
+    // ==============================
+    // 3. Persistence (notebookAppApi)
+    // ==============================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently if running outside host
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeTab: saved.activeTab || `story`,
+              currentStoryIdx: Number.isInteger(saved.currentStoryIdx) ? saved.currentStoryIdx : 0,
+              visitedStories: Array.isArray(saved.visitedStories) ? saved.visitedStories : [`cause`],
+              expandedIdioms: Array.isArray(saved.expandedIdioms) ? saved.expandedIdioms : [],
+              masteredIdioms: Array.isArray(saved.masteredIdioms) ? saved.masteredIdioms : [],
+              idiomFilter: saved.idiomFilter || `all`,
+              unlockedMyths: Array.isArray(saved.unlockedMyths) ? saved.unlockedMyths : [],
+              scenarioChoices: saved.scenarioChoices && typeof saved.scenarioChoices === `object` ? saved.scenarioChoices : {},
+              currentQuizIdx: Number.isInteger(saved.currentQuizIdx) ? saved.currentQuizIdx : 0,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // ==============================
+    // 4. SVG Illustrations per Story Stage
+    // ==============================
+    function buildStageSvg(stageId) {
+      if (stageId === `cause`) {
+        return `<svg viewBox="0 0 420 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="420" height="230" fill="var(--svg-sky)"/>
+          <path d="M0 175 Q110 135 220 168 T420 155 L420 230 L0 230 Z" fill="var(--svg-hill)"/>
+          <!-- West City Wall -->
+          <rect x="36" y="96" width="118" height="90" fill="var(--svg-wall)" rx="4"/>
+          <rect x="52" y="64" width="86" height="36" fill="var(--svg-roof)" rx="3"/>
+          <polygon points="44,66 95,38 146,66" fill="var(--on-primary-container)"/>
+          <rect x="78" y="138" width="34" height="48" fill="var(--on-surface-variant)" rx="16 16 0 0"/>
+          <text x="95" y="118" text-anchor="middle" fill="var(--background)" font-size="13" font-weight="700">西城縣 2,500兵</text>
+          <!-- Sima Yi 150k Army -->
+          <g fill="var(--primary)">
+            <circle cx="265" cy="145" r="10"/><circle cx="290" cy="138" r="10"/><circle cx="315" cy="146" r="10"/>
+            <circle cx="340" cy="135" r="10"/><circle cx="365" cy="145" r="10"/><circle cx="280" cy="166" r="10"/>
+            <circle cx="308" cy="168" r="10"/><circle cx="336" cy="165" r="10"/><circle cx="364" cy="167" r="10"/>
+          </g>
+          <path d="M250 112 L205 112" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="205,112 217,104 217,120" fill="var(--error)"/>
+          <text x="315" y="95" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">司馬懿 15萬大軍壓境</text>
+          <text x="210" y="212" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="700">兵力懸殊 1 : 60，城內眾人驚慌失措</text>
+        </svg>`;
+      }
+      if (stageId === `process1`) {
+        return `<svg viewBox="0 0 420 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="420" height="230" fill="var(--svg-sky)"/>
+          <rect x="0" y="182" width="420" height="48" fill="var(--svg-hill)"/>
+          <!-- City Tower -->
+          <rect x="115" y="98" width="190" height="86" fill="var(--svg-wall)" rx="4"/>
+          <rect x="140" y="54" width="140" height="44" fill="var(--primary)" rx="3"/>
+          <polygon points="128,56 210,24 292,56" fill="var(--on-primary-container)"/>
+          <!-- Open Gate -->
+          <rect x="182" y="130" width="56" height="54" fill="var(--surface-card)" rx="24 24 0 0"/>
+          <text x="210" y="160" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700">城門大開</text>
+          <!-- Kongming + Guqin on tower -->
+          <circle cx="210" cy="72" r="9" fill="var(--surface-card)"/>
+          <rect x="192" y="83" width="36" height="6" fill="var(--secondary-container)" rx="2"/>
+          <circle cx="172" cy="78" r="6" fill="var(--tertiary-container)"/>
+          <circle cx="248" cy="78" r="6" fill="var(--tertiary-container)"/>
+          <!-- Sweeping disguised soldiers -->
+          <circle cx="145" cy="168" r="7" fill="var(--tertiary)"/>
+          <line x1="145" y1="174" x2="132" y2="188" stroke="var(--on-surface-variant)" stroke-width="3"/>
+          <circle cx="275" cy="168" r="7" fill="var(--tertiary)"/>
+          <line x1="275" y1="174" x2="288" y2="188" stroke="var(--on-surface-variant)" stroke-width="3"/>
+          <text x="210" y="210" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">對內藏旗堅守崗位 · 對外開門灑掃、樓臺薰香彈琴</text>
+        </svg>`;
+      }
+      if (stageId === `process2`) {
+        return `<svg viewBox="0 0 420 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="420" height="230" fill="var(--svg-sky)"/>
+          <rect x="0" y="182" width="420" height="48" fill="var(--svg-hill)"/>
+          <!-- Kongming calm bubble -->
+          <rect x="24" y="34" width="160" height="82" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="104" y="64" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="14" font-weight="700">孔明：氣定神閒</text>
+          <text x="104" y="88" text-anchor="middle" fill="var(--tertiary)" font-size="12">笑容滿面 · 薰香彈琴</text>
+          <!-- Sima Yi doubt bubble -->
+          <rect x="234" y="34" width="162" height="82" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="315" y="64" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">司馬懿：大疑不安</text>
+          <text x="315" y="88" text-anchor="middle" fill="var(--primary)" font-size="12">「平生謹慎，必有埋伏！」</text>
+          <!-- Psychological arrow -->
+          <path d="M190 75 L228 75" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="4 3"/>
+          <text x="210" y="148" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">司馬昭質疑「無軍故布疑陣」→ 司馬懿反而說服自己撤兵</text>
+          <path d="M270 165 L355 165" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="355,165 343,157 343,173" fill="var(--primary)"/>
+          <text x="312" y="206" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">後軍作前軍，急忙撤退</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 420 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="420" height="230" fill="var(--svg-sky)"/>
+        <!-- Northern Mountain Road -->
+        <polygon points="220,175 295,42 370,175" fill="var(--svg-river)"/>
+        <polygon points="295,175 355,58 415,175" fill="var(--outline-emerald)"/>
+        <text x="325" y="36" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="13" font-weight="700">北方山路：關興、張苞伏兵</text>
+        <!-- Retreat path -->
+        <path d="M150 155 Q235 155 295 110" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="6 4"/>
+        <polygon points="295,110 280,108 287,123" fill="var(--primary)"/>
+        <text x="215" y="176" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">魏軍全部朝北方撤離</text>
+        <!-- West City Relief -->
+        <rect x="28" y="88" width="110" height="72" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+        <text x="83" y="118" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="14" font-weight="700">孔明撫掌而笑</text>
+        <text x="83" y="140" text-anchor="middle" fill="var(--tertiary)" font-size="12">實是迫不得已</text>
+        <text x="210" y="210" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">眾人驚嘆折服：「丞相神機妙算，真是神鬼莫測呀！」</text>
+      </svg>`;
+    }
+
+    // ==============================
+    // 5. Render & Interaction Handlers
+    // ==============================
+    function updateKpis() {
+      const kpiStory = document.getElementById(`kpi-story`);
+      const kpiIdioms = document.getElementById(`kpi-idioms`);
+      const kpiMindset = document.getElementById(`kpi-mindset`);
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiRankHint = document.getElementById(`kpi-rank-hint`);
+
+      if (kpiStory) kpiStory.textContent = `${appState.visitedStories.length} / 4`;
+      if (kpiIdioms) kpiIdioms.textContent = `${appState.masteredIdioms.length} / 10`;
+
+      const mindsetDone = appState.unlockedMyths.length + Object.keys(appState.scenarioChoices).length;
+      if (kpiMindset) kpiMindset.textContent = `${mindsetDone} / 6`;
+
+      const score = computeQuizScore();
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (kpiScore) kpiScore.textContent = `${score} 分`;
+      if (kpiRankHint) {
+        kpiRankHint.textContent = answeredCount === 0
+          ? `尚未開始測驗`
+          : `已作答 ${answeredCount} / ${QUIZ_QUESTIONS.length} 題`;
+      }
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = [`story`, `idioms`, `myths`, `life`, `quiz`, `report`];
+      tabs.forEach((name) => {
+        const btn = document.getElementById(`tab-${name}`);
+        const panel = document.getElementById(`panel-${name}`);
+        const isTarget = name === tabName;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+      if (tabName === `report`) renderReport();
+      saveAppState();
+    }
+
+    // --- Module 1: Story ---
+    function renderStory() {
+      const stepper = document.getElementById(`story-stepper`);
+      const detailBox = document.getElementById(`story-detail-box`);
+      const svgBox = document.getElementById(`story-svg-box`);
+      const captionBox = document.getElementById(`story-svg-caption`);
+      const prevBtn = document.getElementById(`btn-story-prev`);
+      const nextBtn = document.getElementById(`btn-story-next`);
+      const markBtn = document.getElementById(`btn-story-mark`);
+
+      const currentStage = STORY_STAGES[appState.currentStoryIdx] || STORY_STAGES[0];
+
+      if (stepper) {
+        stepper.innerHTML = STORY_STAGES.map((st, idx) => {
+          const isCurrent = idx === appState.currentStoryIdx;
+          const isVisited = appState.visitedStories.includes(st.id);
+          return `<button type="button" class="step-chip ${isCurrent ? `is-current` : ``}" onclick="selectStoryStage(${idx})">
+            <span class="step-chip-kicker">
+              <span>${st.stepLabel}</span>
+              <span>${isVisited ? `✓ 已讀` : `未讀`}</span>
+            </span>
+            <span class="step-chip-title">${st.title}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (detailBox) {
+        const pointsHtml = currentStage.points.map((pt) => `<li>${pt}</li>`).join(``);
+        const troopsHtml = currentStage.showTroops
+          ? `<div class="troop-compare">
+              <div style="font-weight: 700; font-size: 0.92rem;">⚔️ 敵我兵力視覺對比</div>
+              <div class="troop-bar-row">
+                <div style="font-size: 0.85rem;">蜀漢西城縣守軍：<strong>2,500 名</strong>（另 2,500 名外出運糧）</div>
+                <div class="troop-bar-track"><div class="troop-bar-fill-shu"></div></div>
+                <div style="font-size: 0.85rem;">曹魏司馬懿大軍：<strong>150,000 名</strong>（兩路蜂擁而來）</div>
+                <div class="troop-bar-track"><div class="troop-bar-fill-wei"></div></div>
+              </div>
+            </div>`
+          : ``;
+
+        detailBox.innerHTML = `
+          <div class="story-meta-badges">
+            <span class="pill-badge badge-terracotta">${currentStage.mood}</span>
+            <span class="pill-badge badge-emerald">${currentStage.emotion}</span>
+          </div>
+          <h3 class="story-heading">${currentStage.stepLabel}：${currentStage.title}</h3>
+          <ul class="story-points">${pointsHtml}</ul>
+          ${troopsHtml}
+        `;
+      }
+
+      if (svgBox) svgBox.innerHTML = buildStageSvg(currentStage.id);
+      if (captionBox) captionBox.textContent = currentStage.caption;
+
+      if (prevBtn) prevBtn.disabled = appState.currentStoryIdx === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentStoryIdx === STORY_STAGES.length - 1;
+      if (markBtn) {
+        const visited = appState.visitedStories.includes(currentStage.id);
+        markBtn.textContent = visited ? `✓ 已探索此階段` : `標記此階段已探索`;
+      }
+      updateKpis();
+    }
+
+    function selectStoryStage(idx) {
+      appState.currentStoryIdx = idx;
+      const stageId = STORY_STAGES[idx].id;
+      if (!appState.visitedStories.includes(stageId)) {
+        appState.visitedStories.push(stageId);
+      }
+      renderStory();
+      saveAppState();
+    }
+
+    function stepStory(delta) {
+      const nextIdx = appState.currentStoryIdx + delta;
+      if (nextIdx >= 0 && nextIdx < STORY_STAGES.length) {
+        selectStoryStage(nextIdx);
+      }
+    }
+
+    function toggleStoryVisited() {
+      const stageId = STORY_STAGES[appState.currentStoryIdx].id;
+      const pos = appState.visitedStories.indexOf(stageId);
+      if (pos === -1) appState.visitedStories.push(stageId);
+      else appState.visitedStories.splice(pos, 1);
+      renderStory();
+      saveAppState();
+    }
+
+    function markAllStoryRead() {
+      appState.visitedStories = STORY_STAGES.map((s) => s.id);
+      renderStory();
+      saveAppState();
+    }
+
+    // --- Module 2: Idioms ---
+    function setIdiomFilter(mode) {
+      appState.idiomFilter = mode;
+      [`all`, `todo`, `done`].forEach((m) => {
+        const el = document.getElementById(`filter-${m}`);
+        if (el) {
+          if (m === mode) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      });
+      renderIdioms();
+      saveAppState();
+    }
+
+    function renderIdioms() {
+      const grid = document.getElementById(`idiom-grid`);
+      const searchEl = document.getElementById(`idiom-search`);
+      if (!grid) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filtered = IDIOMS_DATA.filter((item) => {
+        const isDone = appState.masteredIdioms.includes(item.id);
+        if (appState.idiomFilter === `done` && !isDone) return false;
+        if (appState.idiomFilter === `todo` && isDone) return false;
+        if (q) {
+          const hay = `${item.word} ${item.zhuyin} ${item.meaning} ${item.textbookEx} ${item.lifeEx}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="story-detail-box" style="grid-column: 1 / -1; text-align: center;">
+          <p style="margin: 0 0 0.75rem;">找不到符合條件的詞語，試著清除搜尋字或切換全部顯示。</p>
+          <button type="button" class="btn btn-secondary" onclick="clearIdiomFilters()">顯示全部 10 個詞語</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const isExpanded = appState.expandedIdioms.includes(item.id);
+        const isMastered = appState.masteredIdioms.includes(item.id);
+        return `<article class="idiom-card ${isExpanded ? `is-expanded` : ``} ${isMastered ? `is-mastered` : ``}">
+          <div class="idiom-head">
+            <div>
+              <h3 class="idiom-word">${item.word}</h3>
+              <div class="idiom-zhuyin">${item.zhuyin}</div>
+            </div>
+            <span class="pill-badge ${isMastered ? `badge-emerald` : `badge-brass`}">${isMastered ? `已掌握 ✓` : item.tag}</span>
+          </div>
+          <div class="idiom-body">
+            <div><strong>詞義解釋：</strong>${item.meaning}</div>
+            <div class="idiom-example"><strong>📖 課文例句：</strong>${item.textbookEx}</div>
+            <div class="idiom-example"><strong>🌱 生活例句：</strong>${item.lifeEx}</div>
+          </div>
+          <div class="idiom-actions">
+            <button type="button" class="btn btn-secondary" onclick="toggleIdiomExpand('${item.id}')">
+              ${isExpanded ? `收合解析 ▲` : `點擊展開注音與例句 ▼`}
+            </button>
+            <button type="button" class="btn ${isMastered ? `btn-emerald` : `btn-primary`}" onclick="toggleIdiomMastered('${item.id}')">
+              ${isMastered ? `已學會 ✓` : `標記學會`}
+            </button>
+          </div>
+        </article>`;
+      }).join(``);
+      updateKpis();
+    }
+
+    function clearIdiomFilters() {
+      const searchEl = document.getElementById(`idiom-search`);
+      if (searchEl) searchEl.value = ``;
+      setIdiomFilter(`all`);
+    }
+
+    function toggleIdiomExpand(id) {
+      const pos = appState.expandedIdioms.indexOf(id);
+      if (pos === -1) appState.expandedIdioms.push(id);
+      else appState.expandedIdioms.splice(pos, 1);
+      renderIdioms();
+      saveAppState();
+    }
+
+    function toggleIdiomMastered(id) {
+      const pos = appState.masteredIdioms.indexOf(id);
+      if (pos === -1) appState.masteredIdioms.push(id);
+      else appState.masteredIdioms.splice(pos, 1);
+      renderIdioms();
+      saveAppState();
+    }
+
+    function toggleAllIdioms() {
+      if (appState.expandedIdioms.length === IDIOMS_DATA.length) {
+        appState.expandedIdioms = [];
+      } else {
+        appState.expandedIdioms = IDIOMS_DATA.map((item) => item.id);
+      }
+      renderIdioms();
+      saveAppState();
+    }
+
+    // --- Module 3: Myths ---
+    function renderMyths() {
+      const list = document.getElementById(`myth-list`);
+      if (!list) return;
+
+      list.innerHTML = MYTHS_DATA.map((m) => {
+        const unlocked = appState.unlockedMyths.includes(m.id);
+        return `<div class="myth-pair-wrap">
+          <div class="myth-pair">
+            <div class="myth-left">
+              <div>
+                <span class="pill-badge badge-terracotta">${m.kicker}</span>
+                <h3 class="myth-left-title" style="margin-top: 0.5rem;">❓ ${m.mythTitle}</h3>
+                <p style="margin: 0.5rem 0 0; font-size: 0.94rem;">${m.mythSummary}</p>
+              </div>
+              <button type="button" class="btn ${unlocked ? `btn-emerald` : `btn-primary`}" onclick="toggleMythUnlock('${m.id}')">
+                ${unlocked ? `✓ 已解鎖正確觀念（點擊收合）` : `點擊解鎖正確觀念 🔍`}
+              </button>
+            </div>
+            <div class="myth-right ${unlocked ? `is-unlocked` : ``}">
+              ${unlocked
+                ? `<span class="pill-badge badge-emerald" style="justify-self: start;">${m.badge}</span>
+                   <h4 class="myth-answer-title">💡 ${m.truthTitle}</h4>
+                   <p style="margin: 0;">${m.truthBody}</p>`
+                : `<div class="myth-locked-state">
+                     <div style="font-size: 1.75rem; margin-bottom: 0.25rem;" aria-hidden="true">🔒</div>
+                     <strong>正確觀念待解鎖</strong>
+                     <p style="margin: 0.25rem 0 0; font-size: 0.9rem;">點擊左側按鈕，看看課文與教案解析怎麼破解這個迷思！</p>
+                   </div>`
+              }
+            </div>
+          </div>
+        </div>`;
+      }).join(``);
+      updateKpis();
+    }
+
+    function toggleMythUnlock(id) {
+      const pos = appState.unlockedMyths.indexOf(id);
+      if (pos === -1) appState.unlockedMyths.push(id);
+      else appState.unlockedMyths.splice(pos, 1);
+      renderMyths();
+      saveAppState();
+    }
+
+    function unlockAllMyths() {
+      appState.unlockedMyths = MYTHS_DATA.map((m) => m.id);
+      renderMyths();
+      saveAppState();
+    }
+
+    // --- Module 4: Life Scenarios ---
+    function renderLifeScenarios() {
+      const grid = document.getElementById(`scenario-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = LIFE_SCENARIOS.map((sc) => {
+        const chosenIdx = appState.scenarioChoices[sc.id];
+        const hasChosen = typeof chosenIdx === `number`;
+        const chosenOpt = hasChosen ? sc.options[chosenIdx] : null;
+
+        const optionsHtml = sc.options.map((opt, idx) => {
+          let cls = ``;
+          if (hasChosen && chosenIdx === idx) {
+            cls = opt.isBest ? `is-best` : `is-other`;
+          }
+          return `<button type="button" class="scenario-opt-btn ${cls}" onclick="chooseLifeScenario('${sc.id}', ${idx})">${opt.label}</button>`;
+        }).join(``);
+
+        return `<article class="scenario-card">
+          <div>
+            <span class="pill-badge ${hasChosen && chosenOpt.isBest ? `badge-emerald` : `badge-brass`}">
+              ${hasChosen && chosenOpt.isBest ? `✓ 已獲得兵法實踐印記` : `生活智謀抉擇`}
+            </span>
+            <h3 class="story-heading" style="font-size: 1.25rem; margin-top: 0.5rem;">${sc.title}</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">${sc.desc}</p>
+          </div>
+          <div class="scenario-options">${optionsHtml}</div>
+          <div class="scenario-feedback ${hasChosen ? `is-visible` : ``} ${hasChosen && !chosenOpt.isBest ? `is-warning` : ``}">
+            ${hasChosen ? `<strong>${chosenOpt.isBest ? `🟢 智謀正解：` : `🟡 再想一想：`}</strong>${chosenOpt.feedback}` : ``}
+          </div>
+        </article>`;
+      }).join(``);
+      updateKpis();
+    }
+
+    function chooseLifeScenario(scenarioId, idx) {
+      appState.scenarioChoices[scenarioId] = idx;
+      renderLifeScenarios();
+      saveAppState();
+    }
+
+    // --- Module 5: Quiz ---
+    function computeQuizScore() {
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.answerIndex) {
+          correct += 1;
+        }
+      });
+      return correct * 10;
+    }
+
+    function renderQuiz() {
+      const progressLabel = document.getElementById(`quiz-progress-label`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progressBar = document.getElementById(`quiz-progress-bar`);
+      const dotsEl = document.getElementById(`quiz-dots`);
+      const cardEl = document.getElementById(`quiz-card`);
+      const prevBtn = document.getElementById(`btn-quiz-prev`);
+      const nextBtn = document.getElementById(`btn-quiz-next`);
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const score = computeQuizScore();
+      const q = QUIZ_QUESTIONS[appState.currentQuizIdx] || QUIZ_QUESTIONS[0];
+
+      if (progressLabel) progressLabel.textContent = `進度：${answeredCount} / ${QUIZ_QUESTIONS.length} 題`;
+      if (scoreLabel) scoreLabel.textContent = `目前得分：${score} 分`;
+      if (progressBar) progressBar.style.width = `${(answeredCount / QUIZ_QUESTIONS.length) * 100}%`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+          const userAns = appState.quizAnswers[item.id];
+          let cls = ``;
+          if (idx === appState.currentQuizIdx) cls += ` is-active`;
+          if (typeof userAns === `number`) {
+            cls += userAns === item.answerIndex ? ` is-correct` : ` is-wrong`;
+          }
+          return `<button type="button" class="q-dot ${cls}" onclick="jumpToQuiz(${idx})" aria-label="第 ${idx + 1} 題">${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      if (cardEl) {
+        const userAns = appState.quizAnswers[q.id];
+        const isAnswered = typeof userAns === `number`;
+        const isCorrect = isAnswered && userAns === q.answerIndex;
+        const letters = [`A`, `B`, `C`, `D`];
+
+        const optsHtml = q.options.map((optText, idx) => {
+          let cls = ``;
+          if (isAnswered) {
+            if (idx === q.answerIndex) cls = `is-correct-choice`;
+            else if (idx === userAns) cls = `is-wrong-choice`;
+          }
+          return `<button type="button" class="quiz-opt-btn ${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${q.id}, ${idx})">
+            <span class="opt-tag">${letters[idx]}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+
+        cardEl.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="pill-badge badge-brass">第 ${appState.currentQuizIdx + 1} 題 · ${q.category}</span>
+            <span style="font-size: 0.875rem; color: var(--on-surface-variant);">單選題（10 分）</span>
+          </div>
+          <h3 class="quiz-q-text">${q.prompt}</h3>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback-box ${isAnswered ? `is-visible` : ``} ${isCorrect ? `is-pass` : `is-fail`}">
+            ${isAnswered
+              ? `<strong>${isCorrect ? `【正確 🟢】太厲害了！＋10 分` : `【錯誤 🔴】可惜！正確答案是 ${letters[q.answerIndex]}`}</strong>
+                 <div>${q.explanation}</div>`
+              : ``}
+          </div>
+        `;
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentQuizIdx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = appState.currentQuizIdx === QUIZ_QUESTIONS.length - 1
+          ? `查看學習戰報 🏆`
+          : `下一題 →`;
+      }
+      updateKpis();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function jumpToQuiz(idx) {
+      appState.currentQuizIdx = idx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function stepQuiz(delta) {
+      if (delta > 0 && appState.currentQuizIdx === QUIZ_QUESTIONS.length - 1) {
+        switchTab(`report`);
+        return;
+      }
+      const nextIdx = appState.currentQuizIdx + delta;
+      if (nextIdx >= 0 && nextIdx < QUIZ_QUESTIONS.length) {
+        jumpToQuiz(nextIdx);
+      }
+    }
+
+    // --- Module 6: Battle Report ---
+    function getRankInfo(score, answeredCount) {
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        return {
+          title: `挑戰進行中（${answeredCount}/${QUIZ_QUESTIONS.length} 題）`,
+          badge: `繼續累積戰功`,
+          desc: `目前累計 ${score} 分！請完成「智謀大挑戰」全部 10 題，即可解鎖正式軍師稱號！`
+        };
+      }
+      if (score >= 90) {
+        return {
+          title: `神機妙算小孔明`,
+          badge: `最高榮譽 · S 級軍師`,
+          desc: `你對《空城計》情節因果、四字詞語與心理博弈都掌握得爐火純青，真有丞相臨危不亂的風範！`
+        };
+      }
+      if (score >= 70) {
+        return {
+          title: `隨機應變小將領`,
+          badge: `優秀達成 · A 級將領`,
+          desc: `表現很棒！你已經能理解故事脈絡與兵法智慧，把答錯的題目解析再讀一次，就能晉升小孔明囉！`
+        };
+      }
+      if (score >= 50) {
+        return {
+          title: `沉著冷靜小軍師`,
+          badge: `穩健成長 · B 級軍師`,
+          desc: `不錯的起點！建議再去「課本四字詞語圖鑑」與「觀念破迷思」複習重點，實力會大躍進！`
+        };
+      }
+      return {
+        title: `初入軍營小書僮`,
+        badge: `再接再厲 · 蓄勢待發`,
+        desc: `別氣餒，先到「故事導覽」和「詞語圖鑑」熟悉課文重點，再按「再試一次」重新挑戰！`
+      };
+    }
+
+    function renderReport() {
+      const container = document.getElementById(`report-hero-grid`);
+      if (!container) return;
+
+      const score = computeQuizScore();
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const correctCount = score / 10;
+      const rank = getRankInfo(score, answeredCount);
+      const bestScenarios = Object.keys(appState.scenarioChoices).filter((id) => {
+        const sc = LIFE_SCENARIOS.find((item) => item.id === id);
+        return sc && sc.options[appState.scenarioChoices[id]].isBest;
+      }).length;
+
+      container.innerHTML = `
+        <div class="rank-badge-box">
+          <span class="pill-badge badge-terracotta" style="justify-self: center;">${rank.badge}</span>
+          <h3 class="rank-title">${rank.title}</h3>
+          <div style="font-family: var(--font-headline); font-size: 2.5rem; font-weight: 900; color: var(--on-surface);">${score} <span style="font-size: 1rem;">/ 100 分</span></div>
+          <p style="margin: 0; color: var(--on-surface-variant);">${rank.desc}</p>
+        </div>
+        <div class="stats-summary-card">
+          <h3 class="story-heading" style="font-size: 1.25rem; margin-bottom: 0;">📊 學習任務戰報</h3>
+          <div class="stat-row">
+            <span>🌟 故事階段探索</span>
+            <strong>${appState.visitedStories.length} / 4 階段</strong>
+          </div>
+          <div class="stat-row">
+            <span>📖 四字詞語掌握</span>
+            <strong>${appState.masteredIdioms.length} / 10 個</strong>
+          </div>
+          <div class="stat-row">
+            <span>🧠 迷思觀念解鎖</span>
+            <strong>${appState.unlockedMyths.length} / 3 則</strong>
+          </div>
+          <div class="stat-row">
+            <span>⚔️ 兵法與生活實踐</span>
+            <strong>${bestScenarios} / 3 情境達成正解</strong>
+          </div>
+          <div class="stat-row" style="border-bottom: none; padding-bottom: 0;">
+            <span>🎯 智謀大挑戰答對</span>
+            <strong>${correctCount} / ${QUIZ_QUESTIONS.length} 題</strong>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
+            <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">回到測驗題庫</button>
+            <button type="button" class="btn btn-secondary" onclick="switchTab('idioms')">複習詞語圖鑑</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `確定重置測驗嗎？再點一次清除紀錄`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `再試一次（重置測驗）`;
+      appState.quizAnswers = {};
+      appState.currentQuizIdx = 0;
+      renderQuiz();
+      renderReport();
+      updateKpis();
+      saveAppState();
+    }
+
+    // ==============================
+    // 6. Initialize App
+    // ==============================
+    async function initApp() {
+      await loadAppState();
+      setIdiomFilter(appState.idiomFilter);
+      renderStory();
+      renderIdioms();
+      renderMyths();
+      renderLifeScenarios();
+      renderQuiz();
+      renderReport();
+      switchTab(appState.activeTab || `story`);
+
+      const tablist = document.querySelector(`.module-tablist`);
+      if (tablist) {
+        tablist.addEventListener(`keydown`, (e) => {
+          const tabs = [`story`, `idioms`, `myths`, `life`, `quiz`, `report`];
+          const curIdx = tabs.indexOf(appState.activeTab);
+          if (e.key === `ArrowRight`) {
+            e.preventDefault();
+            const next = tabs[(curIdx + 1) % tabs.length];
+            switchTab(next);
+            const el = document.getElementById(`tab-${next}`);
+            if (el) el.focus();
+          } else if (e.key === `ArrowLeft`) {
+            e.preventDefault();
+            const prev = tabs[(curIdx - 1 + tabs.length) % tabs.length];
+            switchTab(prev);
+            const el = document.getElementById(`tab-${prev}`);
+            if (el) el.focus();
+          }
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
